@@ -6,11 +6,11 @@
 <title>Meridian Data | Strategic Data Partnerships</title>
 <meta name="description" content="Meridian Data connects law firms, investment companies and enterprise data owners with carefully structured, confidential AI data partnership opportunities.">
 <meta name="theme-color" content="#0c1724">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Meridian Data | Strategic Data Partnerships">
 <meta property="og:description" content="Unlocking the value of enterprise data for the AI economy.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/london-skyline.jpg">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="/assets/london-skyline.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Hanken+Grotesk:wght@400;500;600&display=swap">
@@ -196,6 +196,19 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 .btn-navy{background:var(--navy);color:var(--on-navy)}
 .btn-navy:hover{background:var(--navy-2)}
 .notice{grid-column:1/-1;border:1px solid var(--gold);background:#fbf6ec;padding:16px 18px;border-radius:2px;font-size:15px}
+.notice.err{border-color:#b04a3a;background:#fbefec}
+.mail-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.mail{font-family:var(--f-display);font-size:21px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);overflow-wrap:anywhere}
+.mail:hover{color:var(--gold-deep)}
+.copy{font:600 12px var(--f-body);letter-spacing:.12em;text-transform:uppercase;background:transparent;border:1px solid #cfc7b9;color:var(--ink-2);padding:7px 12px;border-radius:2px;cursor:pointer}
+.copy:hover{border-color:var(--gold);color:var(--ink)}
+.foot-mail{color:var(--gold-soft);text-decoration:none;margin-left:8px}
+.foot-mail:hover{text-decoration:underline}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sent{grid-column:1/-1;border:1px solid var(--gold);background:var(--stone);padding:32px;border-radius:3px;display:grid;gap:10px}
+.sent h3{font-size:28px}
+.sent p{color:var(--ink-2)}
+button[disabled]{opacity:.6;cursor:wait}
 .aside{display:grid;gap:22px;align-content:start}
 .aside-box{background:var(--stone);border:1px solid var(--line);border-radius:3px;padding:26px}
 .aside-box h3{font-size:22px}
@@ -402,7 +415,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
     <div class="wrap"><p class="eyebrow">Contact</p><h1>Confidential partnership enquiries.</h1><p>Tell us a little about your organisation and the data you hold. A senior member of our team will respond to arrange an initial conversation.</p></div>
   </div>
   <div class="band"><div class="wrap contact-grid">
-    <form id="enquiry" novalidate>
+    <form id="enquiry" name="enquiry" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="company-website" novalidate>
+      <input type="hidden" name="form-name" value="enquiry">
+      <p class="hp" aria-hidden="true"><label for="f-hp">Leave this field empty</label><input id="f-hp" name="company-website" tabindex="-1" autocomplete="off"></p>
       <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required></div>
       <div class="field"><label for="f-role">Role</label><input id="f-role" name="role" autocomplete="organization-title" placeholder="e.g. Managing Partner"></div>
       <div class="field"><label for="f-org">Organisation</label><input id="f-org" name="org" autocomplete="organization" required></div>
@@ -410,13 +425,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
       <div class="field full"><label for="f-sector">Sector</label>
         <select id="f-sector" name="sector"><option>Law firm</option><option>Investment company</option><option>Enterprise data owner</option><option>AI developer seeking data partners</option><option>Other</option></select></div>
       <div class="field full"><label for="f-msg">About your data</label><textarea id="f-msg" name="message" placeholder="Describe the type of material in general terms. Please do not include confidential client information."></textarea></div>
-      <label class="check" for="f-consent"><input id="f-consent" type="checkbox" required><span>I am authorised to make this enquiry on behalf of my organisation, and I understand Meridian Data will treat it as confidential.</span></label>
-      <div class="form-foot"><button class="btn btn-navy" type="submit">Send enquiry <span class="arrow">→</span></button><span class="form-note">We reply within two working days.</span></div>
+      <label class="check" for="f-consent"><input id="f-consent" name="consent" type="checkbox" value="Yes" required><span>I am authorised to make this enquiry on behalf of my organisation, and I understand Meridian Data will treat it as confidential.</span></label>
+      <div class="form-foot"><button class="btn btn-navy" type="submit" id="f-submit">Send enquiry <span class="arrow">→</span></button><span class="form-note">We reply within two working days. You can also write to info@meridiandata.biz.</span></div>
       <div class="notice" id="formMsg" role="status" hidden></div>
     </form>
     <aside class="aside">
       <div class="aside-box"><h3>What happens next</h3><ol><li>We review your enquiry in confidence.</li><li>We arrange a call with you at a time that suits.</li><li>If there is a fit, we explain the qualification stage before anything else happens.</li></ol></div>
       <div class="aside-box"><h3>Before you write</h3><p>Describe your data in general terms only. We never need samples, client names or personal data at the enquiry stage.</p></div>
+      <div class="aside-box"><h3>Email us directly</h3><p>For partnership enquiries, contact and support:</p><p class="mail-row"><a class="mail" href="mailto:info@meridiandata.biz">info@meridiandata.biz</a><button type="button" class="copy" id="copyMail" data-copy="info@meridiandata.biz">Copy</button></p></div>
       <div class="aside-box"><h3>Location</h3><p>London, United Kingdom. We work with organisations internationally.</p></div>
     </aside>
   </div></div>
@@ -440,7 +456,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
     <nav class="foot-links" aria-label="Footer">
       <a href="#who-we-work-with">Who We Work With</a><a href="#our-approach">Our Approach</a><a href="#responsible-data">Responsible Data</a><a href="#contact">Contact</a>
     </nav>
-    <div class="foot-small"><span>© 2026 Meridian Data. London, United Kingdom.</span><span>Meridian Data does not provide legal advice.</span></div>
+    <div class="foot-small"><span>© 2026 Meridian Data. London, United Kingdom. <a class="foot-mail" href="mailto:info@meridiandata.biz">info@meridiandata.biz</a></span><span>Meridian Data does not provide legal advice.</span></div>
   </div>
 </footer>
 
@@ -464,19 +480,44 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
   window.addEventListener('hashchange',route);
 
 
-  // Enquiry form (not yet connected to a mailbox)
-  var f=document.getElementById('enquiry'),msg=document.getElementById('formMsg');
+  // Enquiry form: submitted to Netlify Forms (form name "enquiry")
+  var f=document.getElementById('enquiry'),msg=document.getElementById('formMsg'),btn=document.getElementById('f-submit');
+  // Submissions are sent only from the live site (meridiandata.biz or a *.netlify.app address).
+  // If the site moves to another domain, add it here.
+  var PREVIEW=!/(^|\.)meridiandata\.biz$|\.netlify\.app$/.test(location.hostname);
+  function show(text,isErr){msg.hidden=false;msg.textContent=text;msg.classList.toggle('err',!!isErr)}
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var bad=[].slice.call(f.querySelectorAll('[required]')).filter(function(el){return el.type==='checkbox'?!el.checked:!el.value.trim()||(el.type==='email'&&!/^\S+@\S+\.\S+$/.test(el.value))});
-    msg.hidden=false;
-    if(bad.length){msg.textContent='Please complete your name, organisation, a valid work email and the authorisation box before sending.';bad[0].focus();return}
-    msg.textContent='Thank you, '+f.elements.name.value.trim()+'. This preview form is not yet connected, so your enquiry has not been sent.';
+    if(bad.length){show('Please complete your name, organisation, a valid work email and the authorisation box before sending.',true);bad[0].focus();return}
+    if(PREVIEW){show('This is a preview. Enquiries are delivered once the site is deployed on Netlify.');return}
+    var body=new URLSearchParams(new FormData(f)).toString();
+    btn.disabled=true;show('Sending your enquiry…');
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+      .then(function(r){
+        if(!r.ok) throw new Error(r.status);
+        var name=f.elements.name.value.trim();
+        var box=document.createElement('div');box.className='sent';box.setAttribute('role','status');box.tabIndex=-1;
+        var h=document.createElement('h3');h.textContent='Thank you'+(name?', '+name:'')+'.';
+        var p=document.createElement('p');p.textContent='Your enquiry has been received in confidence. A senior member of our team will reply within two working days.';
+        box.appendChild(h);box.appendChild(p);
+        f.reset();f.hidden=true;f.parentNode.insertBefore(box,f);box.focus();
+      })
+      .catch(function(){show('Your enquiry could not be sent. Please check your connection and try again.',true)})
+      .then(function(){btn.disabled=false});
+  });
+
+  // Copy email address
+  var cb=document.getElementById('copyMail');
+  cb.addEventListener('click',function(){
+    var t=cb.dataset.copy;
+    function done(){cb.textContent='Copied';setTimeout(function(){cb.textContent='Copy'},1800)}
+    function fallback(){var r=document.createRange();r.selectNodeContents(cb.previousElementSibling);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);cb.textContent='Selected'}
+    try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
   });
 
   route();
 })();
 </script>
-
 </body>
 </html>

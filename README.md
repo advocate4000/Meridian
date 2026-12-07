@@ -1,27 +1,40 @@
 # Meridian Data website
 
-Static site. No build step, no server code.
+Static site for Netlify. No build step.
 
 ## Contents
-- `index.html` – the whole site. Pages are switched by URL hash:
+- `index.html` – the whole site. Pages switch by URL hash:
   `#home`, `#who-we-work-with`, `#our-approach`, `#responsible-data`, `#contact`
-- `assets/london-skyline.jpg` – hero and page-header image
+- `thank-you.html` – confirmation page (used if a visitor has JavaScript turned off)
+- `assets/london-skyline.jpg` – hero and page-header photo
 - `favicon.svg`, `robots.txt`
 
-## Deploy
-Upload the folder contents to the web root of any static host
-(Netlify, Vercel, Cloudflare Pages, GitHub Pages, S3 + CloudFront, or a standard web server).
-Netlify: drag the folder onto app.netlify.com/drop.
+## Deploy to Netlify
+1. Unzip, then drag the `meridian-data` folder onto https://app.netlify.com/drop
+   (or connect a Git repo with this folder as the publish directory).
+2. In the Netlify site: **Forms → Enable form detection**, then redeploy once.
+   Form detection is off by default on new sites, and Netlify only finds the form
+   when it scans a deploy.
+3. A form named **enquiry** should appear under **Forms**. Submissions are stored there.
+4. Email alerts: **Site configuration → Notifications → Emails and webhooks →
+   Form submission notifications → Add notification → Email notification**,
+   form `enquiry`, address `info@meridiandata.biz`.
+5. Send a test enquiry from the live site and check it appears under Forms.
 
-Fonts load from Google Fonts; everything else is local.
+## How the form works
+- Fields captured: name, role, org, email, sector, message, consent.
+- Spam protection: a hidden honeypot field (`company-website`) plus Netlify's built-in
+  spam filtering. Flagged submissions appear under Forms → Spam.
+- With JavaScript on, the form posts in the background and shows a thank-you message
+  in place. With JavaScript off, it posts normally and lands on `thank-you.html`.
 
-## Before going live
-1. **Contact form** – currently validates input but does not send anything.
-   Point it at a form service or your own endpoint: in `index.html`, find the
-   `// Enquiry form` script block and replace the "not yet connected" message with a
-   `fetch()` POST to your endpoint (e.g. Formspree, Netlify Forms, or your CRM).
-2. **Contact details** – add email, phone and registered address in the Contact page aside
-   and the footer.
-3. **Legal pages** – add a privacy notice and cookie statement if required, and your
-   company registration details in the footer.
-4. **Image** – `assets/london-skyline.jpg` is the hero and header photo. Replace it, keeping the filename, to change it.
+- The form only sends from `meridiandata.biz` (and `www.`) or a `*.netlify.app` address.
+  Anywhere else it shows a preview notice. To use another domain, edit the `PREVIEW` line
+  in the script at the bottom of `index.html`.
+
+## Contact
+info@meridiandata.biz appears on the Contact page, under the form and in the footer.
+
+## Still to add before launch
+- Privacy notice (the form collects personal data: name, email, role)
+- Company registration details in the footer
